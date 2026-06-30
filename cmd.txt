@@ -1,0 +1,8 @@
+# Share生成
+$shares = New-ShamirShare -Secret "TopSecret" -Threshold 3 -Count 5
+
+# 保存
+$shares | ForEach-Object { [PSCustomObject]@{ Share = $_ }}| Export-Csv shares.csv -NoTypeInformation
+
+# 復元
+$s = Write-Host $sharesCounImport-Csv shares.csv | Select-Object -First 3 | Select-Object -ExpandProperty Share; Restore-ShamirSecret $s
